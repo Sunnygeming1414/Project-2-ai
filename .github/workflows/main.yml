@@ -23,6 +23,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract project
+        run: unzip -o "project-#2.zip"
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
