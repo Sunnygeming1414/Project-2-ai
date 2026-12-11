@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -o "project-#2.zip"
+        run: unzip -o project-2.zip
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -40,16 +40,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
 
-      - name: Start Xvfb
-        run: |
-          Xvfb :99 -screen 0 1920x1080x24 &
-          export DISPLAY=:99
-
       - name: Render video
-        env:
-          DISPLAY: :99
         run: |
-          npx remotion render eye-adaptation out/eye-adaptation.mp4 --gl=swangle --concurrency=2
+          npx remotion render src/index.ts eye-adaptation out/eye-adaptation.mp4 --gl=swangle --concurrency=2
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
