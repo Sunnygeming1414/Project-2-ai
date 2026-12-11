@@ -42,7 +42,7 @@ jobs:
 
       - name: Render video
         run: |
-          npx remotion render src/index.ts eye-adaptation out/eye-adaptation.mp4 --gl=swangle --concurrency=2
+          npx remotion render src/Root.tsx eye-adaptation out/eye-adaptation.mp4 --gl=swangle --concurrency=2
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
